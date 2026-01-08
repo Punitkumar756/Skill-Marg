@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acharya - AI Career Mentor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Acharya</span>
+        </div>
+        <div class="nav-menu">
+            <a href="#" class="nav-link active" data-page="chat">
+                <i class="fas fa-comments"></i> Chat
+            </a>
+            <a href="#" class="nav-link" data-page="profile">
+                <i class="fas fa-user"></i> Profile
+            </a>
+            <a href="#" class="nav-link" data-page="simulation">
+                <i class="fas fa-briefcase"></i> Simulation
+            </a>
+            <a href="#" class="nav-link" data-page="roadmap">
+                <i class="fas fa-route"></i> Roadmap
+            </a>
+            <a href="#" class="nav-link" data-page="trends">
+                <i class="fas fa-chart-line"></i> Trends
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Chat Page -->
+        <div id="chat-page" class="page active">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="header-info">
+                        <h2>Chat with Acharya</h2>
+                        <p class="status-indicator">
+                            <span class="status-dot" id="status-dot"></span>
+                            <span id="status-text">Connecting...</span>
+                        </p>
+                    </div>
+                    <button class="btn-clear" id="clear-chat">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="welcome-message">
+                        <i class="fas fa-robot"></i>
+                        <h3>Welcome to Acharya!</h3>
+                        <p>I'm your AI career mentor. Let's discuss your career goals, skills, and aspirations.</p>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="voice-controls">
+                        <button class="btn-voice" id="btn-record" title="Hold to record">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <span class="recording-indicator" id="recording-indicator">
+                            <span class="pulse"></span> Recording...
+                        </span>
+                    </div>
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="message-input" 
+                            placeholder="Type your message or hold the mic to speak..."
+                            rows="1"
+                        ></textarea>
+                        <button class="btn-send" id="btn-send">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile-page" class="page">
+            <div class="profile-container">
+                <h2><i class="fas fa-user-circle"></i> Student Profile</h2>
+                
+                <form id="profile-form" class="profile-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="your.email@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" placeholder="18" min="13" max="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="education">Education Level</label>
+                            <select id="education">
+                                <option value="">Select...</option>
+                                <option value="high_school">High School</option>
+                                <option value="bachelors">Bachelor's Degree</option>
+                                <option value="masters">Master's Degree</option>
+                                <option value="phd">PhD</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interests">Interests (comma-separated)</label>
+                        <input type="text" id="interests" placeholder="e.g., AI, Web Development, Data Science">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills">Current Skills (comma-separated)</label>
+                        <input type="text" id="skills" placeholder="e.g., Python, JavaScript, SQL">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="career-goal">Career Goal</label>
+                        <textarea id="career-goal" rows="3" placeholder="Describe your career aspirations..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Save Profile
+                        </button>
+                        <button type="button" class="btn-secondary" id="load-profile">
+                            <i class="fas fa-download"></i> Load Profile
+                        </button>
+                    </div>
+                </form>
+
+                <div class="profile-stats" id="profile-stats">
+                    <!-- Dynamic stats will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulation Page -->
+        <div id="simulation-page" class="page">
+            <div class="simulation-container">
+                <h2><i class="fas fa-briefcase"></i> Career Simulation</h2>
+                
+                <div class="simulation-setup" id="simulation-setup">
+                    <div class="form-group">
+                        <label for="sim-role">Target Role</label>
+                        <input type="text" id="sim-role" placeholder="e.g., Software Engineer, Data Scientist">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sim-scenario">Scenario Type</label>
+                        <select id="sim-scenario">
+                            <option value="interview">Job Interview</option>
+                            <option value="project">Project Discussion</option>
+                            <option value="presentation">Technical Presentation</option>
+                            <option value="problem-solving">Problem Solving</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sim-difficulty">Difficulty</label>
+                        <select id="sim-difficulty">
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-primary" id="start-simulation">
+                        <i class="fas fa-play"></i> Start Simulation
+                    </button>
+                </div>
+
+                <div class="simulation-active" id="simulation-active" style="display: none;">
+                    <div class="sim-info">
+                        <span id="sim-role-display"></span>
+                        <span class="sim-status" id="sim-status">Active</span>
+                    </div>
+
+                    <div class="sim-messages" id="sim-messages"></div>
+
+                    <div class="sim-input">
+                        <textarea id="sim-input-text" placeholder="Your response..." rows="3"></textarea>
+                        <button class="btn-primary" id="sim-send">
+                            <i class="fas fa-paper-plane"></i> Respond
+                        </button>
+                        <button class="btn-secondary" id="end-simulation">
+                            <i class="fas fa-stop"></i> End
+                        </button>
+                    </div>
+
+                    <div class="sim-feedback" id="sim-feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roadmap Page -->
+        <div id="roadmap-page" class="page">
+            <div class="roadmap-container">
+                <h2><i class="fas fa-route"></i> Career Roadmap</h2>
+                
+                <div class="roadmap-generate">
+                    <div class="form-group">
+                        <label for="roadmap-goal">Career Goal</label>
+                        <input type="text" id="roadmap-goal" placeholder="e.g., Full Stack Developer">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="roadmap-timeline">Timeline (months)</label>
+                        <input type="number" id="roadmap-timeline" placeholder="12" min="1" max="60">
+                    </div>
+
+                    <button class="btn-primary" id="generate-roadmap">
+                        <i class="fas fa-magic"></i> Generate Roadmap
+                    </button>
+                </div>
+
+                <div class="roadmap-display" id="roadmap-display">
+                    <!-- Roadmap will be displayed here -->
+                </div>
+
+                <div class="roadmap-actions" id="roadmap-actions" style="display: none;">
+                    <button class="btn-primary" id="download-roadmap">
+                        <i class="fas fa-download"></i> Download PDF
+                    </button>
+                    <button class="btn-secondary" id="email-roadmap">
+                        <i class="fas fa-envelope"></i> Email PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trends Page -->
+        <div id="trends-page" class="page">
+            <div class="trends-container">
+                <h2><i class="fas fa-chart-line"></i> Job Market Trends</h2>
+                
+                <div class="trends-search">
+                    <div class="form-group">
+                        <label for="trend-job">Job Title</label>
+                        <input type="text" id="trend-job" placeholder="e.g., Software Engineer">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trend-location">Location</label>
+                        <input type="text" id="trend-location" placeholder="e.g., India, Bangalore" value="India">
+                    </div>
+
+                    <button class="btn-primary" id="search-trends">
+                        <i class="fas fa-search"></i> Search Trends
+                    </button>
+                </div>
+
+                <div class="trends-display" id="trends-display">
+                    <!-- Trends will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
