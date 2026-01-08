@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acharya - Setup Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1a1a2e 100%);
+            color: #f1f5f9;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        h1 {
+            color: #818cf8;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            color: #818cf8;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #94a3b8;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .status.success {
+            background: #22c55e;
+            color: white;
+        }
+        
+        .status.warning {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .status.error {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .step {
+            background: #334155;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #6366f1;
+        }
+        
+        .step h3 {
+            margin-top: 0;
+        }
+        
+        code {
+            background: #0f172a;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #10b981;
+        }
+        
+        pre {
+            background: #0f172a;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #6366f1;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 1rem 0.5rem 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #334155;
+        }
+        
+        .btn-secondary:hover {
+            background: #475569;
+        }
+        
+        ul {
+            list-style-position: inside;
+            margin-bottom: 1rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+        }
+        
+        .checklist {
+            background: #334155;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .checklist li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .highlight {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.1rem 0.3rem;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Acharya - AI Career Mentor</h1>
+        <p>Welcome to Acharya! Follow this guide to get started with your AI-powered career mentoring experience.</p>
+        
+        <div id="backend-status">
+            <h2>Backend Status</h2>
+            <p>Checking backend connection...</p>
+            <div class="status warning">Checking...</div>
+        </div>
+        
+        <h2>🚀 Quick Start</h2>
+        
+        <div class="step">
+            <h3>Step 1: Start the Backend</h3>
+            <p>Open a new terminal and run:</p>
+            <pre><code>cd d:\react\Skill-Marg
+python main.py</code></pre>
+            <p>The backend should start on <code>http://localhost:8000</code></p>
+        </div>
+        
+        <div class="step">
+            <h3>Step 2: Start the Frontend</h3>
+            <p><strong>Option A:</strong> Double-click <code>start-frontend.bat</code> in the project root</p>
+            <p><strong>Option B:</strong> Run manually:</p>
+            <pre><code>cd d:\react\Skill-Marg\frontend
+python -m http.server 8080</code></pre>
+            <p>Then open <code>http://localhost:8080</code> in your browser</p>
+        </div>
+        
+        <div class="step">
+            <h3>Step 3: Configure API Keys</h3>
+            <p>Ensure your <code>.env</code> file has these keys configured:</p>
+            <div class="checklist">
+                <ul>
+                    <li><span class="highlight">GEMINI_API_KEY</span> - For AI conversations (required)</li>
+                    <li><span class="highlight">OPENAI_API_KEY</span> - For speech recognition (optional)</li>
+                    <li><span class="highlight">ADZUNA_APP_ID & KEY</span> - For job market data (optional)</li>
+                    <li><span class="highlight">SMTP credentials</span> - For email features (optional)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h2>✨ Features Available</h2>
+        <ul>
+            <li><strong>💬 Chat Interface</strong> - Text and voice conversations with AI mentor</li>
+            <li><strong>👤 Profile Management</strong> - Track your skills, interests, and goals</li>
+            <li><strong>💼 Career Simulation</strong> - Practice interviews and scenarios</li>
+            <li><strong>🗺️ Roadmap Generator</strong> - Get personalized career paths with PDF export</li>
+            <li><strong>📊 Job Market Trends</strong> - Real-time job market insights</li>
+        </ul>
+        
+        <h2>📚 Documentation</h2>
+        <p>For detailed information, check out:</p>
+        <ul>
+            <li><code>README.md</code> - Main project documentation</li>
+            <li><code>frontend/README.md</code> - Frontend-specific guide</li>
+            <li><code>QUICKSTART.md</code> - Quick start guide</li>
+            <li><code>ARCHITECTURE.md</code> - Technical architecture</li>
+        </ul>
+        
+        <h2>🎯 Next Steps</h2>
+        <ol>
+            <li>Start the backend server (Step 1 above)</li>
+            <li>Open the frontend (Step 2 above)</li>
+            <li>Create your profile in the Profile tab</li>
+            <li>Start chatting with Acharya!</li>
+        </ol>
+        
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="frontend/index.html" class="btn">Open Acharya Frontend</a>
+            <a href="http://localhost:8000/docs" class="btn btn-secondary" target="_blank">API Documentation</a>
+        </div>
+        
+        <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #475569; text-align: center; color: #94a3b8;">
+            <p>Made with ❤️ for career guidance | Version 1.0.0</p>
+        </div>
+    </div>
+    
+    <script>
+        // Check backend status
+        async function checkBackend() {
+            const statusDiv = document.getElementById('backend-status');
+            
+            try {
+                const response = await fetch('http://localhost:8000/health');
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    statusDiv.innerHTML = `
+                        <h2>Backend Status</h2>
+                        <p>Backend is running and ready!</p>
+                        <div class="status success">✓ Connected</div>
+                        <p><strong>Environment:</strong> ${data.environment}</p>
+                        <p><strong>Status:</strong> ${data.status}</p>
+                    `;
+                } else {
+                    throw new Error('Backend returned error');
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `
+                    <h2>Backend Status</h2>
+                    <p>Backend is not running. Please start it first!</p>
+                    <div class="status error">✗ Not Connected</div>
+                    <p>Run: <code>python main.py</code></p>
+                `;
+            }
+        }
+        
+        // Check on load and every 5 seconds
+        checkBackend();
+        setInterval(checkBackend, 5000);
+    </script>
+</body>
+</html>
