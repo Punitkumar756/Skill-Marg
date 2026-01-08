@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  acharya-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_USER=acharya
+      - DB_PASSWORD=acharya_password
+      - DB_NAME=acharya_db
+    env_file:
+      - .env
+    depends_on:
+      - mysql
+    volumes:
+      - ./uploads:/app/uploads
+      - ./outputs:/app/outputs
+      - ./logs:/app/logs
+      - ./vector_db:/app/vector_db
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=acharya_db
+      - MYSQL_USER=acharya
+      - MYSQL_PASSWORD=acharya_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
