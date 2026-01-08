@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acharya - AI Career Mentor</title>
+    <meta name="description" content="Your intelligent voice-powered career mentor helping you discover your perfect career path">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">Acharya</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" data-page="home">
+                    <span class="nav-icon">🏠</span>
+                    <span>Home</span>
+                </a>
+                <a href="#chat" class="nav-link" data-page="chat">
+                    <span class="nav-icon">💬</span>
+                    <span>Chat</span>
+                </a>
+                <a href="#profile" class="nav-link" data-page="profile">
+                    <span class="nav-icon">👤</span>
+                    <span>Profile</span>
+                </a>
+                <a href="#simulation" class="nav-link" data-page="simulation">
+                    <span class="nav-icon">💼</span>
+                    <span>Simulation</span>
+                </a>
+                <a href="#roadmap" class="nav-link" data-page="roadmap">
+                    <span class="nav-icon">🗺️</span>
+                    <span>Roadmap</span>
+                </a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section class="page active" id="homePage">
+            <div class="hero-section">
+                <div class="floating-badge">
+                    <span class="badge-icon">⚡</span>
+                    <span>AI-Powered Career Mentoring</span>
+                </div>
+                <h1 class="hero-title">
+                    Discover Your Dream<br>
+                    <span class="gradient-text">Career Path</span>
+                </h1>
+                <p class="hero-description">
+                    Your intelligent voice-powered career mentor that uses AI to guide you 
+                    from confusion to clarity, helping you discover and achieve your professional goals.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="navigateTo('chat')">
+                        <span>💬</span> Start Chatting
+                    </button>
+                    <button class="btn btn-secondary" onclick="navigateTo('profile')">
+                        <span>🎤</span> Create Profile
+                    </button>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value">10K+</div>
+                        <div class="stat-label">Students Guided</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-value">95%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-value">500+</div>
+                        <div class="stat-label">Career Paths</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">AI Support</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h2 class="section-title">Why Choose <span class="gradient-text">Acharya?</span></h2>
+                <p class="section-description">Cutting-edge AI technology meets personalized career guidance</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon blue">💬</div>
+                        <h3>AI Conversations</h3>
+                        <p>Natural voice interactions powered by advanced AI to understand your career aspirations</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon purple">🧠</div>
+                        <h3>Smart Analysis</h3>
+                        <p>Intelligent profiling using NER to extract your skills and interests automatically</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon orange">🎯</div>
+                        <h3>Personalized Roadmaps</h3>
+                        <p>Custom career paths generated based on market trends and your unique profile</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon green">💼</div>
+                        <h3>Career Simulations</h3>
+                        <p>Practice real-world scenarios with instant feedback to build confidence</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="steps-section">
+                <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+                <p class="section-description">Your journey to the perfect career in four simple steps</p>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <h3>Create Your Profile</h3>
+                        <p>Share your interests through voice or text - no boring forms!</p>
+                        <div class="step-check">✓</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <h3>AI Analysis</h3>
+                        <p>Our AI extracts your skills and matches you with opportunities</p>
+                        <div class="step-check">✓</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <h3>Practice & Learn</h3>
+                        <p>Simulate interviews and real scenarios to build confidence</p>
+                        <div class="step-check">✓</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">04</div>
+                        <h3>Get Your Roadmap</h3>
+                        <p>Receive a personalized PDF roadmap to achieve your dreams</p>
+                        <div class="step-check">✓</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <div class="cta-card">
+                    <div class="cta-icon">⚡</div>
+                    <h2>Ready to Start Your Journey?</h2>
+                    <p>Join thousands of students who found their dream career with Acharya</p>
+                    <button class="btn btn-primary" onclick="navigateTo('chat')">
+                        <span>💬</span> Get Started Now
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Page -->
+        <section class="page" id="chatPage">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Chat with Acharya</h1>
+                    <p class="page-description">Your AI career mentor is here to help you discover your path</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="exportChat()" title="Export Chat">
+                        <span>📥</span>
+                    </button>
+                    <button class="icon-btn" onclick="clearChat()" title="Clear Chat">
+                        <span>🗑️</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div class="messages-area" id="messagesArea">
+                    <div class="empty-state">
+                        <div class="empty-icon">🤖</div>
+                        <h3>Start a Conversation</h3>
+                        <p>Ask me anything about careers, education, or your future!</p>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <button class="icon-btn" id="micBtn" title="Record Voice">
+                        <span>🎤</span>
+                    </button>
+                    <input type="text" id="messageInput" placeholder="Type your message or use voice..." />
+                    <button class="btn btn-primary" id="sendBtn">
+                        <span>📤</span>
+                    </button>
+                    <div class="voice-indicator" id="voiceIndicator" style="display: none;">
+                        <span>🔊</span>
+                    </div>
+                </div>
+                <div class="recording-indicator" id="recordingIndicator" style="display: none;">
+                    Recording... Click mic to stop
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section class="page" id="profilePage">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title" id="profileTitle">Create Your Profile</h1>
+                    <p class="page-description">Tell us about yourself to get personalized career guidance</p>
+                </div>
+                <button class="btn btn-primary" id="editProfileBtn" style="display: none;" onclick="toggleEditMode()">
+                    Edit Profile
+                </button>
+            </div>
+
+            <div class="profile-form">
+                <form id="profileForm">
+                    <div class="form-section">
+                        <h2><span>👤</span> Basic Information</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" id="profileName" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" id="profileEmail" required />
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Age</label>
+                                <input type="number" id="profileAge" />
+                            </div>
+                            <div class="form-group">
+                                <label>Education Level</label>
+                                <select id="profileEducation">
+                                    <option value="">Select...</option>
+                                    <option value="high_school">High School</option>
+                                    <option value="bachelors">Bachelor's Degree</option>
+                                    <option value="masters">Master's Degree</option>
+                                    <option value="phd">PhD</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2><span>💡</span> Interests</h2>
+                        <div class="tag-input-group">
+                            <input type="text" id="interestInput" placeholder="e.g., Technology, Design, Healthcare..." />
+                            <button type="button" class="btn btn-primary" onclick="addInterest()">
+                                <span>+</span>
+                            </button>
+                        </div>
+                        <div class="tags-container" id="interestsContainer"></div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2><span>🏆</span> Skills</h2>
+                        <div class="tag-input-group">
+                            <input type="text" id="skillInput" placeholder="e.g., Python, Communication, Leadership..." />
+                            <button type="button" class="btn btn-primary" onclick="addSkill()">
+                                <span>+</span>
+                            </button>
+                        </div>
+                        <div class="tags-container" id="skillsContainer"></div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2><span>🎯</span> Career Goals</h2>
+                        <textarea id="careerGoals" rows="4" placeholder="Describe your career aspirations and goals..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;" onclick="cancelEdit()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <span>💾</span> Save Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Simulation Page -->
+        <section class="page" id="simulationPage">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Career Simulation</h1>
+                    <p class="page-description">Practice real-world scenarios to build confidence and skills</p>
+                </div>
+            </div>
+
+            <div id="simulationSelect">
+                <div class="scenarios-section">
+                    <h2>Choose a Scenario</h2>
+                    <div class="scenarios-grid">
+                        <div class="scenario-card" data-scenario="job_interview">
+                            <div class="scenario-icon blue">🎯</div>
+                            <h3>Job Interview</h3>
+                            <p>Practice common interview questions and build confidence</p>
+                        </div>
+                        <div class="scenario-card" data-scenario="project_discussion">
+                            <div class="scenario-icon purple">💬</div>
+                            <h3>Project Discussion</h3>
+                            <p>Learn to present and defend your project ideas</p>
+                        </div>
+                        <div class="scenario-card" data-scenario="technical_presentation">
+                            <div class="scenario-icon orange">📊</div>
+                            <h3>Technical Presentation</h3>
+                            <p>Master the art of explaining technical concepts</p>
+                        </div>
+                        <div class="scenario-card" data-scenario="problem_solving">
+                            <div class="scenario-icon green">🧩</div>
+                            <h3>Problem Solving</h3>
+                            <p>Practice analytical and problem-solving skills</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="difficulty-section">
+                    <h2>Select Difficulty</h2>
+                    <div class="difficulty-grid">
+                        <div class="difficulty-card" data-difficulty="easy">
+                            <h3>Easy</h3>
+                            <p>Basic questions, friendly pace</p>
+                        </div>
+                        <div class="difficulty-card selected" data-difficulty="medium">
+                            <h3>Medium</h3>
+                            <p>Standard industry questions</p>
+                        </div>
+                        <div class="difficulty-card" data-difficulty="hard">
+                            <h3>Hard</h3>
+                            <p>Challenging, advanced scenarios</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="start-simulation">
+                    <button class="btn btn-primary btn-large" onclick="startSimulation()">
+                        <span>▶️</span> Start Simulation
+                    </button>
+                </div>
+            </div>
+
+            <div id="simulationActive" style="display: none;">
+                <div class="simulation-header">
+                    <div class="simulation-info" id="simulationInfo"></div>
+                    <button class="btn btn-secondary" onclick="endSimulation()">
+                        <span>⏹️</span> End Simulation
+                    </button>
+                </div>
+                <div class="simulation-chat">
+                    <div class="messages-area" id="simulationMessages"></div>
+                    <div class="input-area">
+                        <input type="text" id="simulationInput" placeholder="Type your response..." />
+                        <button class="btn btn-primary" onclick="sendSimulationResponse()">
+                            Send
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="simulationFeedback" style="display: none;">
+                <div class="feedback-container">
+                    <div class="feedback-icon">🏆</div>
+                    <h2>Simulation Complete!</h2>
+                    <p>Here's your performance feedback</p>
+                    
+                    <div class="score-card">
+                        <h3>Overall Score</h3>
+                        <div class="score-value" id="scoreValue">85/100</div>
+                    </div>
+
+                    <div class="feedback-section">
+                        <h3><span>⭐</span> Strengths</h3>
+                        <ul id="strengthsList"></ul>
+                    </div>
+
+                    <div class="feedback-section">
+                        <h3><span>📈</span> Areas for Improvement</h3>
+                        <ul id="improvementsList"></ul>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="resetSimulation()">
+                        Start New Simulation
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap Page -->
+        <section class="page" id="roadmapPage">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Career Roadmap</h1>
+                    <p class="page-description">Your personalized path to achieving your career goals</p>
+                </div>
+                <button class="btn btn-primary" id="generateRoadmapBtn" onclick="generateRoadmap()">
+                    <span>🗺️</span> Generate Roadmap
+                </button>
+            </div>
+
+            <div id="roadmapEmpty" class="empty-roadmap">
+                <div class="empty-icon">🗺️</div>
+                <h2>No Roadmap Generated Yet</h2>
+                <p>Generate a personalized career roadmap based on your profile, interests, and career goals. Get detailed guidance on skills to learn, courses to take, and milestones to achieve.</p>
+            </div>
+
+            <div id="roadmapContent" style="display: none;">
+                <div class="roadmap-actions">
+                    <button class="btn btn-primary" onclick="downloadRoadmap()">
+                        <span>📥</span> Download PDF
+                    </button>
+                    <div class="email-group">
+                        <input type="email" id="roadmapEmail" placeholder="Enter email to receive roadmap" />
+                        <button class="btn btn-secondary" onclick="emailRoadmap()">
+                            <span>📧</span> Send
+                        </button>
+                    </div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-phase">
+                        <div class="phase-icon blue">📚</div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <h3>Foundation</h3>
+                                <span class="phase-duration">3-6 months</span>
+                            </div>
+                            <ul class="phase-items">
+                                <li>✓ Learn fundamental programming concepts</li>
+                                <li>✓ Master HTML, CSS, and JavaScript basics</li>
+                                <li>✓ Build 3-5 small projects</li>
+                                <li>✓ Join online coding communities</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-phase">
+                        <div class="phase-icon purple">📈</div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <h3>Skill Development</h3>
+                                <span class="phase-duration">6-12 months</span>
+                            </div>
+                            <ul class="phase-items">
+                                <li>✓ Deep dive into React and modern frameworks</li>
+                                <li>✓ Learn backend development (Node.js/Python)</li>
+                                <li>✓ Study databases (SQL and NoSQL)</li>
+                                <li>✓ Contribute to open source projects</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-phase">
+                        <div class="phase-icon orange">🎯</div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <h3>Specialization</h3>
+                                <span class="phase-duration">6-9 months</span>
+                            </div>
+                            <ul class="phase-items">
+                                <li>✓ Focus on specific tech stack</li>
+                                <li>✓ Build complex full-stack applications</li>
+                                <li>✓ Learn DevOps and cloud platforms</li>
+                                <li>✓ Create impressive portfolio projects</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-phase">
+                        <div class="phase-icon green">🏆</div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <h3>Career Launch</h3>
+                                <span class="phase-duration">3-6 months</span>
+                            </div>
+                            <ul class="phase-items">
+                                <li>✓ Polish resume and portfolio</li>
+                                <li>✓ Practice technical interviews</li>
+                                <li>✓ Network with industry professionals</li>
+                                <li>✓ Apply to target companies</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resources-section">
+                    <h2>Recommended Resources</h2>
+                    <div class="resources-grid">
+                        <a href="#" class="resource-card">
+                            <h4>freeCodeCamp</h4>
+                            <p>Online Course</p>
+                        </a>
+                        <a href="#" class="resource-card">
+                            <h4>The Odin Project</h4>
+                            <p>Curriculum</p>
+                        </a>
+                        <a href="#" class="resource-card">
+                            <h4>LeetCode</h4>
+                            <p>Practice Platform</p>
+                        </a>
+                        <a href="#" class="resource-card">
+                            <h4>Frontend Mentor</h4>
+                            <p>Projects</p>
+                        </a>
+                        <a href="#" class="resource-card">
+                            <h4>MDN Web Docs</h4>
+                            <p>Documentation</p>
+                        </a>
+                        <a href="#" class="resource-card">
+                            <h4>YouTube Tutorials</h4>
+                            <p>Video Learning</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

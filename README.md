@@ -40,20 +40,47 @@ An intelligent voice-powered career mentor that helps students discover their ca
 | Voice Output | ElevenLabs | Human-like voice synthesis |
 | Database | MySQL | User profiles and analytics |
 | Backend | FastAPI | High-performance API server |
+| Frontend | React + Vite | Modern, beautiful UI |
 | PDF Generation | ReportLab | Career roadmap PDFs |
 | NER | spaCy | Skill extraction from speech |
+
+## 🎨 New React Frontend
+
+A beautiful, modern frontend has been created with:
+- **Glass-morphism Design** - Stunning visual effects
+- **Smooth Animations** - Powered by Framer Motion
+- **Voice & Text Chat** - Full AI interaction
+- **Career Simulations** - Interactive practice scenarios
+- **Personalized Roadmaps** - Visual career paths
+
+**Quick Start:**
+```bash
+# Windows - Just double-click:
+start-react-frontend.bat
+
+# Or manually:
+cd frontend
+npm install
+npm run dev
+```
+
+**Visit:** http://localhost:3000
+
+📚 See [FRONTEND_QUICKSTART.md](FRONTEND_QUICKSTART.md) for details.
 
 ## 📋 Prerequisites
 
 - Python 3.10+
 - MySQL 8.0+
-- Node.js 16+ (for frontend)
+- Node.js 16+ (for React frontend)
 - API Keys:
   - Google Gemini API
   - ElevenLabs API
   - Job Market APIs (Adzuna, JobsPikr, or LinkedIn)
 
 ## 🔧 Installation
+
+### Backend Setup
 
 1. Clone the repository:
 ```bash
@@ -83,19 +110,51 @@ cp .env.example .env
 python scripts/init_db.py
 ```
 
-6. Run the application:
+6. Run the backend:
 ```bash
 python main.py
 ```
 
+### Frontend Setup
+
+1. Quick start (Windows):
+```bash
+# Just double-click:
+start-react-frontend.bat
+```
+
+2. Manual setup:
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+The frontend will open at http://localhost:3000
+The backend API runs at http://localhost:8000
+
 ## 🌐 API Endpoints
 
-- `POST /api/voice/upload` - Upload audio for processing
-- `POST /api/conversation/start` - Start new mentoring session
-- `POST /api/conversation/continue` - Continue conversation
-- `GET /api/student/profile/{id}` - Get student profile
+### Student Management
+- `POST /api/student` - Create student profile
+- `GET /api/student/{id}` - Get student profile
+- `PUT /api/student/{id}` - Update student profile
+
+### Conversation
+- `POST /api/conversation/chat` - Chat with AI mentor
+- `POST /api/conversation/transcribe` - Transcribe audio
+- `POST /api/conversation/synthesize` - Text-to-speech
+
+### Simulation
 - `POST /api/simulation/start` - Start career simulation
-- `GET /api/roadmap/generate/{id}` - Generate PDF roadmap
+- `POST /api/simulation/{id}/respond` - Send simulation response
+- `POST /api/simulation/{id}/end` - End simulation
+- `GET /api/simulation/{id}/feedback` - Get feedback
+
+### Roadmap
+- `POST /api/roadmap/generate` - Generate career roadmap
+- `POST /api/roadmap/{id}/email` - Email roadmap PDF
 
 ## 📁 Project Structure
 
@@ -103,16 +162,41 @@ python main.py
 Skill-Marg/
 ├── backend/
 │   ├── api/              # FastAPI routes
-│   ├── core/             # Core components (ASR, TTS, LLM)
+│   │   ├── conversation.py  # Chat endpoints
+│   │   ├── student.py       # Profile endpoints
+│   │   ├── simulation.py    # Simulation endpoints
+│   │   ├── roadmap.py       # Roadmap endpoints
+│   │   └── voice.py         # Voice endpoints
+│   ├── core/             # Core components
+│   │   ├── asr.py           # Speech recognition
+│   │   ├── tts.py           # Text-to-speech
+│   │   ├── llm.py           # AI/LLM integration
+│   │   ├── ner.py           # Named entity recognition
+│   │   └── database.py      # Database connection
 │   ├── models/           # Database models
 │   ├── services/         # Business logic
 │   └── utils/            # Utility functions
-├── frontend/             # React UI (optional)
-├── data/                 # Training data and resources
-├── scripts/              # Setup and utility scripts
-├── tests/                # Test suites
-└── docs/                 # Documentation
-
+├── frontend/             # React Frontend ✨NEW✨
+│   ├── src/
+│   │   ├── components/      # React components
+│   │   ├── pages/          # Page components
+│   │   │   ├── Home.jsx       # Landing page
+│   │   │   ├── Chat.jsx       # Chat interface
+│   │   │   ├── Profile.jsx    # Profile management
+│   │   │   ├── Simulation.jsx # Career simulation
+│   │   │   └── Roadmap.jsx    # Career roadmap
+│   │   ├── services/       # API integration
+│   │   └── store/          # State management
+│   ├── package.json
+│   └── README.md
+├── scripts/              # Setup scripts
+├── docs/                 # Documentation
+├── FRONTEND_QUICKSTART.md    # Frontend quick start
+├── FRONTEND_REACT_GUIDE.md   # Complete frontend guide
+├── FRONTEND_VISUAL_GUIDE.md  # Visual design guide
+├── start-react-frontend.bat  # Windows launcher
+├── main.py              # Backend entry point
+└── README.md            # This file
 ```
 
 ## 🔒 Security
