@@ -216,4 +216,4 @@ Contributions welcome! Please read CONTRIBUTING.md for details.
 
 ## 📧 Contact
 
-For questions or support, reach out to [your-email@example.com]
+For questions or support, reach out to [morawalpunit@gmail.com]
